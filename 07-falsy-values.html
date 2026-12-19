@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>07 - Falsy Values</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
@@ -14,47 +14,61 @@
       <h2>Ctrl + Shift + J</h2>
     </center>
     <script>
-      if (0 == false) {
-        console.log(`0 is falsy value`);
+      // A value is "falsy" when `if (value)` treats it as false.
+      // There are exactly 8 falsy values in JavaScript:
+      const falsyValues = [false, 0, -0, 0n, "", null, undefined, NaN];
+
+      console.log("%c The 8 falsy values", "background: red; color: white;");
+      for (const value of falsyValues) {
+        if (value) {
+          console.log(value, "is truthy");
+        } else {
+          console.log(value, "is falsy");
+        }
       }
 
-      if (-0 == false) {
-        console.log(`-0 is falsy value`);
+      // Everything else is truthy, even values that look "empty"
+      const truthyValues = ["0", "false", " ", [], {}, -1, Infinity];
+
+      console.log("%c Some surprising truthy values", "background: green; color: white;");
+      for (const value of truthyValues) {
+        console.log(value, Boolean(value) ? "is truthy" : "is falsy");
       }
 
-      if ("" == false) {
-        console.log(`"" is falsy value`);
-      }
-
-      if ("" == false) {
-        console.log(`'' is falsy value`);
-      }
-
-      if (`` == false) {
-        console.log("``", `is falsy value`);
-      }
+      // Trap: `value == false` is NOT a falsy check
+      console.log("%c Trap: == false is not the same as falsy", "background: orange; color: black;");
+      console.log("null == false      ->", null == false, "(but null is falsy)");
+      console.log("undefined == false ->", undefined == false, "(but undefined is falsy)");
+      console.log("NaN == false       ->", NaN == false, "(but NaN is falsy)");
+      console.log('"0" == false       ->', "0" == false, '(but "0" is truthy)');
+      console.log("[] == false        ->", [] == false, "(but [] is truthy)");
     </script>
     <pre>
-      if (0 == false) {
-          console.log(`0 is falsy value`)
+      // A value is "falsy" when `if (value)` treats it as false.
+      // There are exactly 8 falsy values in JavaScript:
+      const falsyValues = [false, 0, -0, 0n, "", null, undefined, NaN];
+
+      for (const value of falsyValues) {
+        if (value) {
+          console.log(value, "is truthy");
+        } else {
+          console.log(value, "is falsy");
+        }
       }
 
-      if (-0 == false) {
-          console.log(`-0 is falsy value`)
+      // Everything else is truthy, even values that look "empty"
+      const truthyValues = ["0", "false", " ", [], {}, -1, Infinity];
+
+      for (const value of truthyValues) {
+        console.log(value, Boolean(value) ? "is truthy" : "is falsy");
       }
 
-      if ("" == false) {
-          console.log(`"" is falsy value`)
-      }
-
-      if ('' == false) {
-          console.log(`'' is falsy value`)
-      }
-
-      if (`` == false) {
-          console.log("``",
-              `is falsy value`)
-      }
+      // Trap: `value == false` is NOT a falsy check
+      null == false       // false (but null is falsy)
+      undefined == false  // false (but undefined is falsy)
+      NaN == false        // false (but NaN is falsy)
+      "0" == false        // true  (but "0" is truthy)
+      [] == false         // true  (but [] is truthy)
     </pre>
   </body>
 </html>

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Let Var Const</title>
+    <title>03 - let, var and const</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
@@ -42,26 +42,5 @@
         );
       }
     </script>
-    <pre>
-      //    Let
-      for (let l = 0; l <= 5; l++) {
-          console.log(l)
-      }
-      console.error(`%c Let is scoped blocked  \n\ that is why error generated`, 'background: red; color: white;');
-      //    console.log(l);
-
-
-      // var
-      for (var v = 0; v <= 5; v++) {
-          console.log(v)
-      }
-      console.log(`%c var is global blocked \n\ so we can use it outside of loop`, 'background: green; color: white;');
-      console.log(v);
-
-      // const
-      for (const c = 0; c <= 5; c++) {
-          console.warn(`%c Value of const can't be change \n\ that is why error generated`, 'background: red; color: white;');
-      }
-    </pre>
   </body>
 </html>
